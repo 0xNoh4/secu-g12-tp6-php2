@@ -21,7 +21,6 @@ Vous allez mettre en pratique ces notions en **reconstruisant l’application CR
 
 ### 1. Accès à l’énoncé
 - L’énoncé détaillé est disponible sur **GitHub**.
-- Le lien d’assignement GitHub Classroom est publié sur **Google Classroom**.
 
 ### 2. Objectif de réalisation
 - Reproduire le mini-projet CRUD déjà développé en JavaScript (**TP4_2**).
