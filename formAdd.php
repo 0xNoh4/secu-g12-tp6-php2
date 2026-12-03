@@ -1,9 +1,3 @@
-<?php // open PHP block
-    session_start(); // start/resume the session so we can read stored values
-    $error = $_SESSION['form_error'] ?? ''; // get the error message from the session, or '' if none
-    $old   = $_SESSION['form_old'] ?? []; // get the previously typed values, or an empty array
-    unset($_SESSION['form_error'], $_SESSION['form_old']); // delete them so they show only once
-/* close PHP block */ ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,9 +27,8 @@
       font-size: 16px;
       font-weight: 600;
     }
-    .error { color: #c0392b; font-weight: 600; }
     .cancel_link,
-    button {
+    input[type="submit"] {
       padding: 4px 8px;
       border: 1px solid #767676;
       border-radius: 3px;
@@ -49,28 +42,21 @@
 <body>
 
   <form action="addPerson.php" method="POST">
-    <?php if ($error !== ''): /* only if there is an error to show */ ?>
-      <p class="error"><?= htmlspecialchars($error) /* print the error safely escaped */ ?></p>
-    <?php endif; /* end of the error check */ ?>
-
     <div class="form_group">
       <label class="form_label" for="form_nom">Last Name:</label><br/>
-      <input type="text" id="form_nom" class="form_field" name="nom" required
-        value="<?= htmlspecialchars($old['nom'] ?? '') /* refill last name (escaped) */ ?>">
+      <input type="text" id="form_nom" class="form_field" name="nom" required>
     </div>
     <div class="form_group">
       <label class="form_label" for="form_prenom">First Name:</label><br/>
-      <input type="text" id="form_prenom" class="form_field" name="prenom" required
-        value="<?= htmlspecialchars($old['prenom'] ?? '') /* refill first name (escaped) */ ?>">
+      <input type="text" id="form_prenom" class="form_field" name="prenom" required>
     </div>
     <div class="form_group">
       <label class="form_label" for="form_points">Points:</label><br/>
-      <input type="number" id="form_points" class="form_field" name="points" required
-        value="<?= htmlspecialchars($old['points'] ?? '') /* refill points (escaped) */ ?>">
+      <input type="number" id="form_points" class="form_field" name="points" required>
     </div>
 
     <div class="buttons">
-      <button type="submit">Add</button>
+      <input type="submit" name="add" value="Add">
       <a href="index.php" class="cancel_link">Annuler</a>
     </div>
   </form>

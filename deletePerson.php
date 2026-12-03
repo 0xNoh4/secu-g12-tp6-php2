@@ -18,7 +18,7 @@
         // 2. renumber: 1, 2, 3, ...
         foreach ($personnes as $i => &$person) { // loop by reference so we can modify each person
             $person['id'] = $i + 1; // assign new sequential id starting at 1
-        } // end of the loop
+        }
         unset($person); // important after a foreach by reference
 
         // 3. save and reset the counter
